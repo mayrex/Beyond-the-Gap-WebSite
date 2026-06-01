@@ -1,11 +1,11 @@
-import React, { useRef, useLayoutEffect, forwardRef } from 'react'
+import React, { useRef, useLayoutEffect, useEffect, forwardRef } from 'react'
 import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 
 // Preload the model (file must be in /public/models/ for Vite to serve it correctly)
 useGLTF.preload('/models/modello.glb')
 
-const CarModel = forwardRef(({ scrollProgress, ...props }, ref) => {
+const CarModel = forwardRef(({ carColor, scrollProgress, ...props }, ref) => {
   const { nodes, scene } = useGLTF('/models/modello.glb')
 
   // Log node names clearly for debugging
@@ -32,7 +32,7 @@ const CarModel = forwardRef(({ scrollProgress, ...props }, ref) => {
   const nRearWheels = findNode('ruoteposteriore', 'ruote_posteriore', 'sistema_ruote_posteriore', 'rearwheels', 'rear_wheel')
   const nRearWing = findNode('ala_posteriore', 'alaposteriore', 'rearwing', 'rear_wing', 'rear')
 
-  // Apply premium materials to all meshes
+  // Apply premium materials to all meshes and dynamic color swaps
   useLayoutEffect(() => {
     scene.traverse((child) => {
       if (child.isMesh) {
@@ -45,6 +45,41 @@ const CarModel = forwardRef(({ scrollProgress, ...props }, ref) => {
       }
     })
   }, [scene])
+
+  // Live paint customizer scanner
+  useEffect(() => {
+    if (!carColor) return
+    const hexColor = carColor === 'red' ? '#ff2a2a' : carColor === 'green' ? '#39ff14' : '#00f5ff'
+    const threeColor = new THREE.Color(hexColor)
+
+    scene.traverse((child) => {
+      if (child.isMesh && child.material) {
+        const matName = child.material.name.toLowerCase()
+        const meshName = child.name.toLowerCase()
+        
+        // Scan for elements representing colored decals, racing accents, stripes or wing trim
+        if (
+          matName.includes('accent') ||
+          matName.includes('colore') ||
+          matName.includes('paint') ||
+          matName.includes('decal') ||
+          matName.includes('stripes') ||
+          meshName.includes('accent') ||
+          meshName.includes('colore') ||
+          meshName.includes('paint') ||
+          meshName.includes('decal') ||
+          meshName.includes('stripes') ||
+          meshName.includes('wing') ||
+          meshName.includes('ala')
+        ) {
+          if (child.material.color) {
+            child.material.color.copy(threeColor)
+            child.material.needsUpdate = true
+          }
+        }
+      }
+    })
+  }, [scene, carColor])
 
   // Expose parts to parent via ref
   const frontWingRef = useRef()

@@ -25,11 +25,9 @@ export default function Navbar({ activePage, setActivePage }) {
         className="flex items-center gap-3 cursor-pointer group select-none text-left"
       >
         {/* Red Logo Glyph */}
-        <div className="relative w-9 h-9 flex items-center justify-center bg-black rounded-lg border border-white/10 overflow-hidden group-hover:border-red-500/50 transition-all duration-300">
+        <div className="relative w-12 h-12 flex items-center justify-center bg-black rounded-lg border border-white/10 overflow-hidden group-hover:border-red-500/50 transition-all duration-300">
           <div className="absolute inset-0 bg-gradient-to-tr from-red-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          <svg className="w-5 h-5 text-red-500 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
+          <img src="/logo.png" alt="Beyond the Gap" className="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-300 relative z-10" />
         </div>
         <div>
           <span className="font-extrabold tracking-tighter text-lg bg-gradient-to-r from-white via-slate-100 to-red-500 bg-clip-text text-transparent group-hover:glow-text-red transition-all duration-300">

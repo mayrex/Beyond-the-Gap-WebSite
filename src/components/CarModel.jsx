@@ -92,6 +92,14 @@ const CarModel = forwardRef(({ carColor, scrollProgress, ...props }, ref) => {
   const groupRef = useRef()
 
   useLayoutEffect(() => {
+    frontWingRef.current = nFrontWing
+    bodyRef.current = nBody
+    helmetRef.current = nHelmet
+    haloRef.current = nHalo
+    frontWheelsRef.current = nFrontWheels
+    rearWheelsRef.current = nRearWheels
+    rearWingRef.current = nRearWing
+
     if (ref && typeof ref !== 'function') {
       ref.current = {
         group: groupRef.current,
@@ -105,6 +113,7 @@ const CarModel = forwardRef(({ carColor, scrollProgress, ...props }, ref) => {
       }
     }
   })
+
 
   return (
     <group

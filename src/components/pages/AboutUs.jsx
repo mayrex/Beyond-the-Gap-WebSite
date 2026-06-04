@@ -4,46 +4,68 @@ export default function AboutUs() {
   const teamMembers = [
     {
       id: 1,
-      name: "Matteo Negrero",
-      role: "Team Leader & CFD Engineer",
-      skills: ["Aerodynamics", "Fluent CFD", "CAD Modeling", "Project Management"],
-      statName: "AERO EFFICIENCY",
-      statVal: "98%",
-      avatar: "MT",
-      bio: "Manages team milestones and optimizes external aerodynamics to eliminate wheel-wake turbulence using detailed CFD modeling.",
+      name: "Domenico Russo",
+      role: "Team Leader & Car Developer",
+      skills: ["F1 in Schools", "Project Management", "Car Development", "Leadership"],
+      statName: "LEADERSHIP",
+      statVal: "TL",
+      avatar: "DR",
+      bio: "The visionary behind Beyond The Gap Racing, Domenico's passion for Formula 1 inspired him to bring the F1 in Schools challenge to our institution. As Team Leader, he spearheaded the recruitment of our specialized talent and coordinated the overall project development. His leadership combines technical car development with a strategic drive to transform a personal inspiration into a competitive racing enterprise.",
       color: "border-red-500/50 shadow-red-500/10 text-red-500"
     },
     {
       id: 2,
-      name: "Sofia Rossi",
-      role: "Brand Specialist & UI Designer",
-      skills: ["Visual Identity", "UI Design", "3D Rendering", "Brand Strategy"],
-      statName: "BRAND COHESION",
-      statVal: "96%",
-      avatar: "SR",
-      bio: "Crafts the premium aesthetic of 'Beyond the Gap'. From visual telemetry panels to website styling, ensuring our brand is aerodynamically cohesive.",
+      name: "Annalisa Fedele",
+      role: "Marketing & Social Manager",
+      skills: ["PR Campaigns", "Sponsorship", "Branding", "Communications"],
+      statName: "MARKETING",
+      statVal: "MKT",
+      avatar: "AF",
+      bio: "Annalisa transitioned her growing interest in motorsport into a strategic marketing role. She serves as the primary link between the team and our partners, managing professional communications and organizing stakeholder meetings. Her work in visibility and branding has been crucial in securing sponsorships and building a consistent, engaging presence for our team in the corporate landscape.",
       color: "border-red-500/50 shadow-red-500/10 text-red-500"
     },
     {
       id: 3,
-      name: "Davide Bianchi",
-      role: "Manufacturing Lead",
-      skills: ["FEA Stress Testing", "Carbon composites", "3D Printing", "Quality Control"],
-      statName: "PRECISION ASSEMBLY",
-      statVal: "99%",
-      avatar: "DB",
-      bio: "Oversees physical assembly tolerances, structural FEA stress-tests, and coordinates with CNC and rapid additive manufacturing systems.",
+      name: "Damian D'Alessandro",
+      role: "CFD Analyzer",
+      skills: ["Fluid Dynamics", "Ansys CFD", "Autodesk CFD", "FEA"],
+      statName: "CFD ANALYSIS",
+      statVal: "CFD",
+      avatar: "DD",
+      bio: "A physics enthusiast with a specialized focus on fluid dynamics, Damian manages the aerodynamic integrity of our car. Utilizing industry-standard software such as Ansys and Autodesk CFD, he translates complex physical data into design optimizations. His analytical approach ensures that our prototype achieves peak performance through rigorous digital testing and scientific validation.",
       color: "border-red-500/50 shadow-red-500/10 text-red-500"
     },
     {
       id: 4,
-      name: "Elena Valli",
-      role: "Sponsorship & Public Relations",
-      skills: ["PR Campaigns", "Financial Mgmt", "Pitch Decks", "Business Strategy"],
-      statName: "SPONSOR RETENTION",
-      statVal: "95%",
-      avatar: "EV",
-      bio: "Handles financial runways, manages corporate sponsorships, pitch decks, and leads social marketing strategies to align stakeholders.",
+      name: "Simone Ruffo",
+      role: "Social Media & Website Developer",
+      skills: ["Web Development", "Social Media", "Digital Marketing", "Content"],
+      statName: "DIGITAL",
+      statVal: "DEV",
+      avatar: "SR",
+      bio: "Simone is responsible for the digital architecture and public outreach of the team. By developing our official website and managing multi-platform social content, he has significantly increased our brand awareness. His work focuses on maximizing return for our sponsors through high-visibility digital campaigns and professional community engagement.",
+      color: "border-red-500/50 shadow-red-500/10 text-red-500"
+    },
+    {
+      id: 5,
+      name: "Vincenzo Turco",
+      role: "Car Developer & Designer",
+      skills: ["Autodesk Fusion", "CAD Modeling", "Structural Engineering", "3D Design"],
+      statName: "CAD DESIGN",
+      statVal: "CAD",
+      avatar: "VT",
+      bio: "Vincenzo leads the technical design process using Autodesk Fusion. Through extensive research and iterative modeling, he mastered the complex assembly of the car's components. He specialized in the structural engineering of interlocking parts and the aerodynamic design of the rear wing, translating the Team Leader's vision into a high-precision digital prototype.",
+      color: "border-red-500/50 shadow-red-500/10 text-red-500"
+    },
+    {
+      id: 6,
+      name: "Chiara Maisto",
+      role: "Manufacturing & Design",
+      skills: ["Manufacturing", "Painting", "Quality Control", "Visual Design"],
+      statName: "MANUFACTURING",
+      statVal: "MFG",
+      avatar: "CM",
+      bio: "Chiara is the custodian of our brand's aesthetic and physical quality. She ensured that the team's visual ideals were perfectly reflected in the final product. Beyond her design contributions, she took charge of the manufacturing finish, meticulously sanding and painting the car to meet professional standards of craftsmanship and structural elegance.",
       color: "border-red-500/50 shadow-red-500/10 text-red-500"
     }
   ]
@@ -84,12 +106,10 @@ export default function AboutUs() {
               
               {/* High-tech stylized letter logo */}
               <div className="relative flex flex-col items-center">
-                <svg className="w-32 h-32 text-red-500 filter drop-shadow-[0_0_20px_rgba(255,30,30,0.4)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
-                </svg>
+                <img src="/logo.png" alt="Beyond the Gap" className="w-48 h-48 object-contain filter drop-shadow-[0_0_20px_rgba(255,30,30,0.4)]" />
                 <div className="mt-4 text-center">
                   <div className="font-mono text-[10px] tracking-widest text-red-500">// BEYOND THE GAP //</div>
-                  <div className="font-extrabold text-sm tracking-widest text-white mt-1">CARBON COMPOSITES</div>
+                  <div className="font-extrabold text-sm tracking-widest text-white mt-1">RACING LAB</div>
                 </div>
               </div>
             </div>
@@ -107,12 +127,10 @@ export default function AboutUs() {
               BEYOND THE GAP
             </h2>
             <p className="text-gray-300 text-sm leading-relaxed mb-6 font-sans">
-              The 'Gap' represents more than just the distance between competing cars on a racing track. 
-              To us, it represents the boundary between standard designs and the peak of absolute physical engineering. 
-              Crossing that gap requires a synthesis of rapid iteration, computational optimization, and dedicated teamwork.
+              Our identity is rooted in the philosophy of 'Beyond the Gap,' a name inspired by Ayrton Senna's legendary phrase: <em className="text-red-400 font-semibold">'If you no longer go for a gap that exists, you are no longer a racing driver.'</em>
             </p>
             <p className="text-gray-300 text-sm leading-relaxed mb-6 font-sans">
-              Our logo features an electric bolt intersecting an aerodynamic curve. This represents the lightning strike of computational innovation slicing through drag and resistance, representing our commitment to the F1 in Schools challenge.
+              This quote defines our strategic approach to the competition — embracing calculated risks and pushing past conventional limits to achieve our objectives. It reflects our team's commitment to seizing every opportunity with determination, ensuring that our ambition translates into competitive excellence.
             </p>
 
             {/* Quick Metrics */}
@@ -135,16 +153,19 @@ export default function AboutUs() {
 
         {/* TEAM GRID SECTION */}
         <div>
-          <div className="text-center mb-12">
+          <div className="text-center mb-4">
             <h2 className="text-2xl font-extrabold text-white mb-2 italic">MEET THE TEAM</h2>
+            <p className="text-xs text-gray-400 font-sans max-w-3xl mx-auto leading-relaxed mb-2">
+              Beyond The Gap Racing is powered by a multidisciplinary team where individual expertise meets collective ambition. The following profiles outline our core roles and the strategic contributions each member has made to drive our enterprise forward.
+            </p>
             <p className="text-xs text-gray-500 font-mono uppercase">HOVER CARDS TO REVEAL COMPETENCIES</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {teamMembers.map((member) => (
               <div 
                 key={member.id} 
-                className="w-full h-[400px] perspective-1000 group cursor-pointer"
+                className="w-full h-[420px] perspective-1000 group cursor-pointer"
               >
                 {/* 3D Flip Card Container */}
                 <div className="w-full h-full preserve-3d group-hover:rotate-y-180 transition-transform duration-700 relative">
@@ -186,7 +207,7 @@ export default function AboutUs() {
                     </div>
 
                     {/* Bio */}
-                    <div className="my-4 text-left font-sans">
+                    <div className="my-4 text-left font-sans flex-grow">
                       <p className="text-xs text-gray-300 leading-relaxed">
                         {member.bio}
                       </p>

@@ -37,7 +37,7 @@ export default function Home({ setActivePage }) {
     <div ref={container} className="relative w-full z-10 pointer-events-none">
       
       {/* ─── HERO INTRO ────────────────────────────────────────────────── */}
-      <section className="scroll-section min-h-[100vh] flex flex-col justify-center items-center text-center px-4 pt-32 pb-16 relative select-none">
+      <section className="scroll-section min-h-[100vh] flex flex-col justify-between items-center text-center px-4 pt-32 pb-16 relative select-none">
         {/* Futuristic Grid Layer */}
         <div className="absolute inset-0 tech-grid-bg opacity-15 pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60 pointer-events-none" />
@@ -50,14 +50,21 @@ export default function Home({ setActivePage }) {
           <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter mb-4 italic text-white uppercase leading-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] glow-text-red">
             BEYOND<br className="sm:hidden" /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-300">THE GAP</span>
           </h1>
-          <p className="text-xs sm:text-sm md:text-base font-mono text-gray-400 tracking-widest uppercase mb-6 max-w-2xl mx-auto">
+          <div className="h-[1px] w-24 bg-gradient-to-r from-transparent via-red-500 to-transparent mx-auto mb-4" />
+        </div>
+
+        {/* Spacer to push subtitle below the 3D car */}
+        <div className="flex-grow" />
+
+        {/* Subtitle positioned at the bottom so it doesn't overlap the 3D car */}
+        <div className="anim-text relative z-10 mb-8">
+          <p className="text-xs sm:text-sm md:text-base font-mono text-gray-400 tracking-widest uppercase max-w-2xl mx-auto drop-shadow-[0_2px_8px_rgba(0,0,0,1)]">
             BREAKING PHYSICAL BARRIERS IN AERODYNAMIC ENGINEERING
           </p>
-          <div className="h-[1px] w-24 bg-gradient-to-r from-transparent via-red-500 to-transparent mx-auto mb-10" />
         </div>
 
         {/* Scroll helper */}
-        <div className="anim-text flex flex-col items-center opacity-60 mt-auto relative z-10">
+        <div className="anim-text flex flex-col items-center opacity-60 relative z-10">
           <span className="text-[10px] font-mono uppercase tracking-widest text-red-500/80 mb-2">SCROLL TO DISASSEMBLE</span>
           <div className="w-[1px] h-12 bg-gradient-to-b from-red-500 to-transparent animate-bounce"></div>
         </div>

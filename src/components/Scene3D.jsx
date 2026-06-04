@@ -11,13 +11,13 @@ const scroll = { value: 0, target: 0 }
 
 // ─── Camera keyframes per Home scroll story ───────────────────────────────────
 const KEYFRAMES = [
-  { t: 0.00, cam: [0,  0.5,  6.0], rot: 0              },
-  { t: 0.20, cam: [0,  0.5,  4.0], rot: 0              },
-  { t: 0.40, cam: [2.8, 0.5,  0.0], rot: -Math.PI / 2  },
-  { t: 0.50, cam: [2.0, 0.65,-2.0], rot: -Math.PI / 4  },
-  { t: 0.60, cam: [0,  0.8, -3.5], rot: 0              },
-  { t: 0.78, cam: [0,  2.5,  7.5], rot:  Math.PI / 4   },
-  { t: 1.00, cam: [0,  1.0,  6.0], rot: 0              },
+  { t: 0.00, cam: [0, 0.5, 6.0], rot: 0 },
+  { t: 0.20, cam: [0, 0.5, 4.0], rot: 0 },
+  { t: 0.40, cam: [2.8, 0.5, 0.0], rot: -Math.PI / 2 },
+  { t: 0.50, cam: [2.0, 0.65, -2.0], rot: -Math.PI / 4 },
+  { t: 0.60, cam: [0, 0.8, -3.5], rot: 0 },
+  { t: 0.78, cam: [0, 2.5, 7.5], rot: Math.PI / 4 },
+  { t: 1.00, cam: [0, 1.0, 6.0], rot: 0 },
 ]
 
 function lerpKeyframes(t) {
@@ -30,7 +30,7 @@ function lerpKeyframes(t) {
   }
   const range = b.t - a.t
   const alpha = range === 0 ? 1 : (t - a.t) / range
-  const ease  = alpha < 0.5 ? 2*alpha*alpha : -1+(4-2*alpha)*alpha
+  const ease = alpha < 0.5 ? 2 * alpha * alpha : -1 + (4 - 2 * alpha) * alpha
   return {
     cam: a.cam.map((v, i) => v + (b.cam[i] - v) * ease),
     rot: a.rot + (b.rot - a.rot) * ease,
@@ -55,7 +55,12 @@ function SceneAnimator({ carRef, activePage }) {
       camera.position.z += (cam[2] - camera.position.z) * 0.08
       camera.lookAt(0, -0.2, 0)
 
-      if (cr.group) cr.group.rotation.y += (rot - cr.group.rotation.y) * 0.08
+      if (cr.group) {
+        cr.group.position.x += (0 - cr.group.position.x) * 0.08
+        cr.group.position.y += (0 - cr.group.position.y) * 0.08
+        cr.group.position.z += (0 - cr.group.position.z) * 0.08
+        cr.group.rotation.y += (rot - cr.group.rotation.y) * 0.08
+      }
 
       // Exploded view
       let explodeAmount = 0
@@ -73,23 +78,23 @@ function SceneAnimator({ carRef, activePage }) {
           obj.position.z = obj.userData.initialPosition.z + z * eE
         }
       }
-      off(cr.frontWing,   0,   0,  1.5)
-      off(cr.rearWing,    0,   0, -1.5)
-      off(cr.frontWheels, 1.0, 0,  0  )
-      off(cr.rearWheels, -1.0, 0,  0  )
-      off(cr.helmet,      0,   1.0, 0 )
-      off(cr.halo,        0,   0.5, 0 )
+      off(cr.frontWing, 0, 0, 1.5)
+      off(cr.rearWing, 0, 0, -1.5)
+      off(cr.frontWheels, 1.0, 0, 0)
+      off(cr.rearWheels, -1.0, 0, 0)
+      off(cr.helmet, 0, 1.0, 0)
+      off(cr.halo, 0, 0.5, 0)
       return
     }
 
     // ── SHOWROOM: fixed camera, continuous Y rotation ───────────────────────
     if (activePage === 'showroom') {
-      // Camera in posizione laterale frontale fissa, bella e cinematica
-      const targetCam = [3.5, 1.0, 4.2]
-      camera.position.x += (targetCam[0] - camera.position.x) * 0.04
-      camera.position.y += (targetCam[1] - camera.position.y) * 0.04
-      camera.position.z += (targetCam[2] - camera.position.z) * 0.04
-      camera.lookAt(0, -0.1, 0)
+      // Camera positioned at center, looking at origin, to frame the car on the left
+      const targetCam = [0, 1.0, 6.8]
+      camera.position.x += (targetCam[0] - camera.position.x) * 0.08
+      camera.position.y += (targetCam[1] - camera.position.y) * 0.08
+      camera.position.z += (targetCam[2] - camera.position.z) * 0.08
+      camera.lookAt(0, -0.15, 0)
 
       // Riporta le parti esplode alla posizione originale (se arrivano da home)
       const reset = (obj) => {
@@ -103,8 +108,17 @@ function SceneAnimator({ carRef, activePage }) {
       reset(cr.frontWheels); reset(cr.rearWheels)
       reset(cr.helmet); reset(cr.halo)
 
-      // Rotazione continua su asse Y — l'utente non interagisce
-      if (cr.group) cr.group.rotation.y += delta * 0.4
+      // Rotazione continua su asse Y e posizionamento dinamico a sinistra (o al centro su mobile)
+      if (cr.group) {
+        const isDesktop = window.innerWidth >= 1024
+        const targetX = isDesktop ? -2.3 : 0.0
+        const targetY = isDesktop ? -0.2 : 0.0
+        cr.group.position.x += (targetX - cr.group.position.x) * 0.08
+        cr.group.position.y += (targetY - cr.group.position.y) * 0.08
+        cr.group.position.z += (0 - cr.group.position.z) * 0.08
+
+        cr.group.rotation.y += delta * 0.4
+      }
     }
   })
 
@@ -120,8 +134,8 @@ function AutoScaler({ carRef }) {
     const group = carRef.current.group
     if (group.children.length === 0) return
 
-    const box    = new THREE.Box3().setFromObject(group)
-    const size   = box.getSize(new THREE.Vector3())
+    const box = new THREE.Box3().setFromObject(group)
+    const size = box.getSize(new THREE.Vector3())
     const maxDim = Math.max(size.x, size.y, size.z)
     if (maxDim === 0) return
 
@@ -129,11 +143,22 @@ function AutoScaler({ carRef }) {
     group.scale.setScalar(scale)
 
     box.setFromObject(group)
-    group.position.sub(box.getCenter(new THREE.Vector3()))
+    const center = box.getCenter(new THREE.Vector3())
+    const modelScene = group.children[0]
+    if (modelScene) {
+      center.divideScalar(scale)
+      
+      // Sposta in avanti il centro di rotazione (asse Z).
+      // Modifica questo valore per spostare il perno più in avanti (+) o più indietro (-)
+      const offsetZ = 0.8
+      center.z += offsetZ
+      
+      modelScene.position.sub(center)
+    }
 
     const parts = [
       carRef.current.frontWing, carRef.current.body,
-      carRef.current.helmet,    carRef.current.halo,
+      carRef.current.helmet, carRef.current.halo,
       carRef.current.frontWheels, carRef.current.rearWheels,
       carRef.current.rearWing,
     ]

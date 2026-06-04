@@ -19,20 +19,58 @@ export default function Partners() {
       logo: "/img/esss_l_c_RGB-removebg-preview.png",
       bio: "ESSS supports our computational engineering pipeline by delivering expert engineering consulting, simulation mentoring, and workflow optimization solutions for F1 in Schools.",
       link: "https://esss.co",
-      borderGlow: "border-cyan-500/30 hover:border-cyan-400/60 shadow-cyan-500/5"
+      borderGlow: "border-red-500/30 hover:border-red-400/60 shadow-red-500/5"
+    },
+    {
+      id: "libriotheca",
+      name: "Libriotheca",
+      role: "PRIMARY SPONSOR & CULTURAL PARTNER",
+      logo: "/img/Libriotheca.png",
+      bio: "Libriotheca supports our mission by bridging technical innovation with cultural enrichment, providing resources and visibility that amplify our team's reach within the academic and local community.",
+      link: "#",
+      borderGlow: "border-red-500/30 hover:border-red-400/60 shadow-red-500/5"
+    },
+    {
+      id: "liceo-fermi",
+      name: "Liceo Fermi Aversa",
+      role: "PRIMARY SPONSOR & INSTITUTIONAL PARTNER",
+      logo: "/img/Liceo Enrico Fermi Aversa.png",
+      bio: "Liceo Enrico Fermi Aversa is our home institution and primary academic supporter. The school provides the foundation for our STEM education and nurtures the interdisciplinary talent behind Beyond the Gap Racing.",
+      link: "#",
+      borderGlow: "border-red-500/30 hover:border-red-400/60 shadow-red-500/5"
     }
   ]
 
-  // Supporter logos for the scrolling marquee
-  const marqueeSponsors = [
-    { name: "STEM RACING LABS", text: "STEM_LAB //" },
-    { name: "COMPUTATIONAL ACADEMY", text: "COMP_ACAD //" },
-    { name: "CARBON COMPOSITES LTD", text: "CARBON_COMP //" },
-    { name: "AUTODESK EDUCATION", text: "AUTODESK //" },
-    { name: "CNC RAPID PROTOTYPES", text: "CNC_RAPID //" },
-    { name: "WIND TUNNEL METRICS", text: "WIND_TUNNEL //" },
-    { name: "F1 IN SCHOOLS IT", text: "F1_SCHOOLS_IT //" },
-    { name: "LOCAL POLYTECHNIC", text: "POLY_LABS //" }
+  // Secondary sponsors
+  const secondarySponsors = [
+    {
+      id: "onecall",
+      name: "One Call",
+      role: "CALL CENTER PARTNER",
+      logo: "/img/One call.png",
+      link: "#"
+    },
+    {
+      id: "magazzini",
+      name: "Magazzini del Risparmio",
+      role: "RETAIL PARTNER",
+      logo: "/img/magazzini del risparmio.png",
+      link: "#"
+    },
+    {
+      id: "cioccolateria",
+      name: "Cioccolateria Monaco",
+      role: "FOOD & BEVERAGE PARTNER",
+      logo: "/img/Cioccolateria monaco.png",
+      link: "#"
+    },
+    {
+      id: "serramenti",
+      name: "Serramenti ad Arte",
+      role: "MANUFACTURING PARTNER",
+      logo: "/img/serramenti.png",
+      link: "#"
+    }
   ]
 
   return (
@@ -45,16 +83,16 @@ export default function Partners() {
         
         {/* ─── TITLE HEADER ────────────────────────────────────────────── */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/20 text-[10px] font-mono text-cyan-400 tracking-widest uppercase mb-4 shadow-[0_0_15px_rgba(0,245,255,0.05)]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-[10px] font-mono text-red-500 tracking-widest uppercase mb-4 shadow-[0_0_15px_rgba(255,30,30,0.05)]">
             PARTNERSHIP PORTFOLIO // STAKEHOLDERS
           </div>
-          <h1 className="text-4xl sm:text-6xl font-black italic tracking-tighter mb-4 glow-text-cyan text-white">
-            SPONSOR <span className="text-cyan-400">NETWORK</span>
+          <h1 className="text-4xl sm:text-6xl font-black italic tracking-tighter mb-4 glow-text-red text-white">
+            SPONSOR <span className="text-red-500">NETWORK</span>
           </h1>
           <p className="text-sm font-mono text-gray-400 tracking-wider max-w-xl mx-auto uppercase">
             THE STRATEGIC ALLIANCES THAT FUEL OUR COMPUTATIONAL ACCELERATION.
           </p>
-          <div className="h-[1px] w-24 bg-gradient-to-r from-transparent via-cyan-400 to-transparent mx-auto mt-6" />
+          <div className="h-[1px] w-24 bg-gradient-to-r from-transparent via-red-500 to-transparent mx-auto mt-6" />
         </div>
 
         {/* ─── TIER GRID: MAIN SPONSORS ───────────────────────────────── */}
@@ -63,7 +101,7 @@ export default function Partners() {
             <h2 className="text-2xl font-black tracking-tight text-white italic">
               // MAIN SPONSORS & TECHNICAL PARTNERS
             </h2>
-            <span className="font-mono text-[9px] text-cyan-400/60 uppercase">HIGH-FIDELITY FLUIDS & SIMULATIONS COLLABORATION</span>
+            <span className="font-mono text-[9px] text-red-500/60 uppercase">HIGH-FIDELITY FLUIDS & SIMULATIONS COLLABORATION</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -74,10 +112,10 @@ export default function Partners() {
               >
                 {/* Visual Header */}
                 <div className="flex justify-between items-start mb-6">
-                  <div className="font-mono text-[9px] text-cyan-400">
+                  <div className="font-mono text-[9px] text-red-500">
                     PARTNER_CODE: {sponsor.id.toUpperCase()}_01
                   </div>
-                  <div className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping" />
+                  <div className="h-1.5 w-1.5 rounded-full bg-red-500 animate-ping" />
                 </div>
 
                 {/* Logo Container with high-end glow */}
@@ -96,7 +134,7 @@ export default function Partners() {
 
                 {/* Info Text */}
                 <div className="text-left">
-                  <span className="text-[9px] font-mono text-cyan-400 uppercase tracking-widest block mb-1">
+                  <span className="text-[9px] font-mono text-red-500 uppercase tracking-widest block mb-1">
                     {sponsor.role}
                   </span>
                   <h3 className="text-xl font-extrabold text-white mb-3 italic tracking-tight">{sponsor.name}</h3>
@@ -108,14 +146,16 @@ export default function Partners() {
                 {/* Footer connection */}
                 <div className="border-t border-white/5 pt-4 flex justify-between items-center font-mono text-[9px] text-gray-500">
                   <span>TELEMETRY_LINK: SECURE</span>
-                  <a 
-                    href={sponsor.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-cyan-400 hover:text-white transition-colors duration-150 font-bold uppercase tracking-wider"
-                  >
-                    VISIT PARTNER PORTAL &gt;
-                  </a>
+                  {sponsor.link !== "#" && (
+                    <a 
+                      href={sponsor.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-red-500 hover:text-white transition-colors duration-150 font-bold uppercase tracking-wider"
+                    >
+                      VISIT PARTNER PORTAL &gt;
+                    </a>
+                  )}
                 </div>
 
               </div>
@@ -123,50 +163,50 @@ export default function Partners() {
           </div>
         </div>
 
-        {/* ─── INFINITE SCROLLING MARQUEE ────────────────────────────── */}
-        <div className="mb-16">
+        {/* ─── SECONDARY SPONSORS ─────────────────────────────────────── */}
+        <div className="mb-20">
           <div className="text-center md:text-left border-b border-white/5 pb-4 mb-10 flex flex-col md:flex-row justify-between items-baseline gap-2">
             <h2 className="text-2xl font-black tracking-tight text-white italic">
               // COLLABORATIVE SUPPORTERS
             </h2>
-            <span className="font-mono text-[9px] text-cyan-400/60 uppercase">CONTINUOUS ROTATING SPONSOR DECK</span>
+            <span className="font-mono text-[9px] text-red-500/60 uppercase">SECONDARY SPONSOR NETWORK</span>
           </div>
 
-          <p className="text-xs text-gray-400 mb-6 font-mono text-center md:text-left uppercase">
-            PROUDLY BACKED BY LEADING HIGH-TECH INSTITUTIONS AND MANUFACTURING LABS:
-          </p>
-
-          {/* Marquee viewport */}
-          <div className="w-full overflow-hidden glass-panel py-6 rounded-2xl border border-white/10 relative">
-            
-            {/* Fade overlays on edges */}
-            <div className="absolute top-0 left-0 w-16 md:w-32 h-full bg-gradient-to-r from-black/80 to-transparent z-10 pointer-events-none" />
-            <div className="absolute top-0 right-0 w-16 md:w-32 h-full bg-gradient-to-l from-black/80 to-transparent z-10 pointer-events-none" />
-
-            {/* Loop container */}
-            <div className="animate-marquee flex items-center gap-12 font-mono">
-              {/* First pass */}
-              {marqueeSponsors.map((sup, idx) => (
-                <div key={`m1-${idx}`} className="flex items-center gap-2 shrink-0">
-                  <span className="text-cyan-400 font-bold text-xs tracking-wider">{sup.text}</span>
-                  <span className="text-white font-extrabold text-sm uppercase tracking-widest">{sup.name}</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {secondarySponsors.map((sponsor) => (
+              <div 
+                key={sponsor.id}
+                className="glass-panel p-6 rounded-2xl border border-white/10 hover:border-red-500/30 transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_0_15px_rgba(255,30,30,0.1)] flex flex-col items-center text-center group"
+              >
+                {/* Logo or Placeholder */}
+                <div className="w-full bg-black/40 border border-white/5 rounded-xl h-28 flex items-center justify-center p-4 mb-4 relative overflow-hidden">
+                  <div className="absolute w-16 h-16 bg-white/5 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500" />
+                  {sponsor.logo ? (
+                    <img 
+                      src={sponsor.logo} 
+                      alt={sponsor.name}
+                      className="max-h-16 max-w-full object-contain relative z-10 brightness-100 hover:brightness-110 transition-all duration-300 filter drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]"
+                    />
+                  ) : (
+                    <span className="text-lg font-black font-mono text-white/60 relative z-10 tracking-tight">
+                      {sponsor.name.split(' ').map(w => w[0]).join('')}
+                    </span>
+                  )}
                 </div>
-              ))}
-              {/* Second duplicate pass to loop seamless */}
-              {marqueeSponsors.map((sup, idx) => (
-                <div key={`m2-${idx}`} className="flex items-center gap-2 shrink-0">
-                  <span className="text-cyan-400 font-bold text-xs tracking-wider">{sup.text}</span>
-                  <span className="text-white font-extrabold text-sm uppercase tracking-widest">{sup.name}</span>
-                </div>
-              ))}
-            </div>
 
+                {/* Info */}
+                <span className="text-[8px] font-mono text-red-500/80 uppercase tracking-widest block mb-1">
+                  {sponsor.role}
+                </span>
+                <h3 className="text-sm font-extrabold text-white italic tracking-tight">{sponsor.name}</h3>
+              </div>
+            ))}
           </div>
         </div>
 
         {/* ─── CALL TO ACTION ─────────────────────────────────────────── */}
-        <div className="glass-panel p-8 rounded-3xl border border-dashed border-cyan-400/30 text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-cyan-900/5 to-transparent pointer-events-none" />
+        <div className="glass-panel p-8 rounded-3xl border border-dashed border-red-500/30 text-center relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-red-900/5 to-transparent pointer-events-none" />
           
           <h3 className="text-2xl font-black italic text-white mb-2 uppercase">JOIN THE COALITION</h3>
           <p className="text-xs text-gray-400 max-w-xl mx-auto leading-relaxed mb-6 font-mono">
@@ -175,7 +215,7 @@ export default function Partners() {
           </p>
           <a 
             href="mailto:sponsors@beyondthegap.racing"
-            className="inline-flex px-8 py-3 rounded-full bg-white text-black font-mono text-xs font-black uppercase tracking-widest hover:bg-cyan-400 hover:scale-105 transition-all duration-300 shadow-md hover:shadow-cyan-400/20"
+            className="inline-flex px-8 py-3 rounded-full bg-white text-black font-mono text-xs font-black uppercase tracking-widest hover:bg-red-500 hover:text-white hover:scale-105 transition-all duration-300 shadow-md hover:shadow-red-500/20"
           >
             PARTNER WITH US //
           </a>
